@@ -1,0 +1,12 @@
+{
+  "name": "programainspira",
+  "version": "3.0.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "sharp": "0.35.5"
+  }
+}
