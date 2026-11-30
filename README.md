@@ -1,6 +1,6 @@
 # INSPIRA GENTE — Programa
 
-Código-fonte do site oficial do **INSPIRA GENTE**, com páginas estáticas, funções serverless e recursos visuais.
+Código-fonte do site oficial do **Programa Inspira Gente**, com páginas estáticas, funções serverless e recursos visuais.
 
 - Site oficial: https://inspiragente.vercel.app/
 - Repositório: https://github.com/andreschuindt/inspiragente
@@ -14,7 +14,7 @@ Código-fonte do site oficial do **INSPIRA GENTE**, com páginas estáticas, fun
 | `index.html` | Página principal e metadados para compartilhamento |
 | `api/media.js` | Função serverless de mediação de imagens remotas |
 | `api/og.js` | Função serverless que gera um banner JPEG |
-| `assets/` | Logo, banner de comunidade e imagem OG principal |
+| `assets/` | Logo, banner de comunidade, imagem OG principal e imagens locais de leitura, comunidade e apresentação |
 | `favicon.svg`, `favicon-512.png`, `og.svg` | Identidade visual |
 | `privacidade.html`, `termos.html` | Páginas legais |
 | `robots.txt`, `sitemap.xml` | Arquivos de indexação |
@@ -32,6 +32,10 @@ O projeto é HTML estático com funções Node.js em `api/`; não requer um buil
 A Vercel já compilou com sucesso o commit-fonte do GitHub em ambiente de prévia. Para atualizações **automáticas** por `git push`, a ligação do repositório ao **projeto existente** deve estar ativa em **Vercel → Projeto inspiragente → Settings → Git**. Não crie outro projeto nem migre o domínio.
 
 O GitHub Actions (`.github/workflows/validar-codigo.yml`) valida a estrutura, os metadados e a sintaxe das funções a cada push/PR. É um teste de integridade; não substitui a conexão de deploy da Vercel.
+
+## Identidade e links
+
+O nome institucional é **Programa Inspira Gente**. Todos os links institucionais apontam para https://inspiragente.vercel.app/. As imagens antes carregadas a partir do site legado foram copiadas e são servidas localmente em `assets/`. A função `/api/media` permanece disponível como redirecionamento por compatibilidade. Links externos da Greenn, WhatsApp e meios de pagamento mantêm seus destinos próprios.
 
 ## Segurança
 
