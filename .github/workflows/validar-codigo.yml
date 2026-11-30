@@ -1,0 +1,71 @@
+name: Validar código INSPIRA GENTE
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter código
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Conferir arquivos e metadados
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+
+          expected = [
+              "index.html", "api/media.js", "api/og.js",
+              "package.json", "privacidade.html", "termos.html",
+              "assets/logo-inspira-gente-transparente.png",
+              "assets/og-inspira-gente-1080x1080.jpg",
+              "assets/saude-social-comunidade-banner.png",
+              "favicon.svg", "favicon-512.png",
+              "robots.txt", "sitemap.xml",
+          ]
+          for name in expected:
+              assert Path(name).is_file(), f"Arquivo obrigatório ausente: {name}"
+
+          class MetaParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.meta = {}
+                  self.title = ""
+                  self.in_title = False
+              def handle_starttag(self, tag, attrs):
+                  d = dict(attrs)
+                  if tag == "meta":
+                      self.meta[d.get("name") or d.get("property")] = d.get("content")
+                  elif tag == "title":
+                      self.in_title = True
+              def handle_endtag(self, tag):
+                  if tag == "title":
+                      self.in_title = False
+              def handle_data(self, data):
+                  if self.in_title:
+                      self.title += data
+
+          html = MetaParser()
+          html.feed(Path("index.html").read_text(encoding="utf-8"))
+          assert html.title.strip(), "Título ausente"
+          assert html.meta.get("description"), "Descrição ausente"
+          assert html.meta.get("og:title"), "OG title ausente"
+          assert html.meta.get("og:description"), "OG description ausente"
+          assert html.meta.get("og:image","").endswith("/assets/og-inspira-gente-1080x1080.jpg"), "OG image incorreta"
+          print("Arquivos e metadados validados.")
+          PY
+
+      - name: Conferir sintaxe das funções backend
+        run: |
+          node --check api/media.js
+          node --check api/og.js
