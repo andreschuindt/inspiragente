@@ -1,1 +1,22 @@
-const list={hero:["https://projetoinspira.vercel.app/assets/inspira-hero-leitura-humana-20261021.avif","image/avif"],comunidade:["https://projetoinspira.vercel.app/assets/inspira-comunidade-grupo-vertical-v2-20261021.avif","image/avif"],andre:["https://projetoinspira.vercel.app/assets/andre-schuindt.jpg?v=50","image/jpeg"]};export default async function handler(req,res){const entry=list[String(req.query.name||"")];if(!entry){res.statusCode=404;return res.end("Imagem não encontrada");}try{const r=await fetch(entry[0],{signal:AbortSignal.timeout(12000)});if(!r.ok)throw new Error("Falha "+r.status);res.statusCode=200;res.setHeader("Content-Type",entry[1]);res.setHeader("Cache-Control","public,max-age=3600,s-maxage=86400,stale-while-revalidate=604800");res.setHeader("X-Content-Type-Options","nosniff");res.end(Buffer.from(await r.arrayBuffer()));}catch{res.statusCode=502;res.setHeader("Content-Type","text/plain;charset=utf-8");res.end("Imagem temporariamente indisponível");}}
+// Compatibilidade com URLs /api/media já utilizadas em divulgações antigas.
+// Os arquivos de imagem agora são servidos pelo próprio Programa Inspira Gente.
+const media = Object.freeze({
+  hero: "/assets/inspiragente-hero-leitura.avif",
+  comunidade: "/assets/inspiragente-comunidade.avif",
+  andre: "/assets/inspiragente-andre.jpg",
+});
+
+export default function handler(req, res) {
+  const name = String(req.query?.name ?? "");
+  const path = Object.hasOwn(media, name) ? media[name] : null;
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  if (!path) {
+    res.statusCode = 404;
+    res.setHeader("Content-Type", "text/plain; charset=utf-8");
+    return res.end("Imagem não encontrada");
+  }
+  res.statusCode = 307;
+  res.setHeader("Location", path);
+  res.setHeader("Cache-Control", "public, max-age=3600, s-maxage=86400");
+  return res.end();
+}
