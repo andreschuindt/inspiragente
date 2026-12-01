@@ -68,7 +68,69 @@
  .social-belonging--photo h2{font-size:clamp(2rem,8.2vw,2.45rem)}
  .social-belonging--photo p{font-size:1rem}
 }
-</style></head>
+</style>
+<style id="inspira-hero-mobile-no-face-overlap">
+/* No celular, a mensagem acompanha o fim da foto em fluxo normal.
+   Uma pequena sobreposição inferior preserva a estética sem cobrir o rosto. */
+@media (max-width: 760px) {
+  .hero-art {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    height: auto;
+    min-height: 0;
+    margin-top: 18px;
+    padding-bottom: 10px;
+  }
+  .hero-photo {
+    position: relative;
+    inset: auto;
+    width: min(90%, 430px);
+    height: auto;
+    aspect-ratio: 1 / 1.04;
+    flex: none;
+    border-radius: 44% 44% 0 0;
+  }
+  .hero-floating {
+    position: relative;
+    inset: auto;
+    z-index: 2;
+    align-self: flex-end;
+    flex: none;
+    box-sizing: border-box;
+    width: min(270px, 78%);
+    max-width: calc(100% - 24px);
+    margin: -38px 12px 0 0;
+    padding: 18px 19px;
+    border-radius: 18px;
+    transform: rotate(-2deg);
+  }
+  .hero-floating b {
+    display: block;
+    font-size: .9rem;
+    line-height: 1.4;
+  }
+  .hero-floating span {
+    display: block;
+    margin-top: 6px;
+    font-size: .78rem;
+    line-height: 1.5;
+  }
+  .hero-sigil { top: 8px; left: 0; }
+}
+@media (max-width: 475px) {
+  .hero-photo { width: 91%; aspect-ratio: 1 / 1.07; }
+  .hero-floating {
+    width: min(238px, 78%);
+    margin: -32px 10px 0 0;
+    padding: 15px 17px;
+  }
+}
+@media (max-width: 360px) {
+  .hero-floating { width: min(223px, 79%); margin-top: -27px; }
+}
+</style>
+</head>
 <body id="inicio">
 <a class="skip" href="#principal">Pular para o conteúdo</a>
 <header class="header"><div class="wrap nav"><a href="#inicio" class="logo logo-brand logo-brand--header" aria-label="INSPIRA GENTE - Programa — início"><img class="logo-brand__img" src="/assets/logo-inspira-gente-transparente.png" width="1916" height="821" alt="INSPIRA GENTE — Programa" fetchpriority="high" decoding="async"></a><nav class="navlinks" id="navlinks" aria-label="Navegação principal"><a href="#sobre">O programa</a><a href="#plataforma">Por dentro</a><a href="#jornada">Como funciona</a><a href="#comunidade">Comunidade</a><a href="#planos">Assinaturas</a><a href="#instituicoes">Instituições</a><a class="btn btn-dark" href="#planos">Participar <span aria-hidden="true">↗</span></a></nav><button class="menu" id="menu" aria-expanded="false" aria-controls="navlinks" aria-label="Abrir menu">☰</button></div></header>
