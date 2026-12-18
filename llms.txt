@@ -1,0 +1,15 @@
+# Inspira Gente — Programa
+
+> Assinatura de livroterapia, psicoeducação, mindfulness e comunidade, criada e mediada por André Schuindt. Leituras guiadas, práticas de atenção plena e um encontro online mensal, no ritmo de cada participante. Não substitui psicoterapia, diagnóstico ou acompanhamento médico.
+
+## Páginas principais
+
+- [Página inicial e planos](https://inspiragente.vercel.app/): apresentação do programa, como funciona, depoimentos de assinantes, planos e dúvidas frequentes.
+- [Planos de assinatura](https://inspiragente.vercel.app/#planos): mensal com oferta de boas-vindas para os 100 primeiros (1º mês por R$ 12, depois R$ 37/mês, sem fidelização, 7 dias de garantia) e anual por R$ 407 à vista.
+- [Vitrine oficial da plataforma](https://inspiragente.greenn.club/vitrine): capas e conteúdos reais disponíveis para assinantes.
+- [Privacidade](https://inspiragente.vercel.app/privacidade.html)
+- [Termos de uso](https://inspiragente.vercel.app/termos.html)
+
+## Contato
+
+- [WhatsApp](https://wa.me/5519981370555): dúvidas sobre o programa e assinaturas para instituições.
