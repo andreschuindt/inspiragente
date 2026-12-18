@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pira Offline · Movimento ResPIRA — Piracicaba respira, se encontra e se reconecta</title>
+<meta name="description" content="O Pira Offline é um movimento de bem-estar coletivo em Piracicaba: encontros ao ar livre, respiração consciente, mindfulness e práticas somáticas para reconectar pessoas. Apoie como pessoa física ou jurídica.">
+<link rel="canonical" href="https://inspiragente.vercel.app/piraoffline">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pira Offline · Movimento ResPIRA">
+<meta property="og:description" content="Um movimento de vida offline para reconectar pessoas em Piracicaba, com práticas integrativas de saúde física, mental e social.">
+<meta property="og:url" content="https://inspiragente.vercel.app/piraoffline">
+<meta property="og:image" content="https://inspiragente.vercel.app/assets/saude-social-comunidade-banner.png">
+<link rel="icon" href="/assets/logo-inspira-gente-transparente.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet"></noscript>
+<style>
+:root{--plum:#382641;--plum2:#493154;--cream:#faf5ef;--peach:#ebc5ad;--terra:#c96f4a;--sage:#7d9271;--sage-d:#55684f;--ink:#3d2b40;--muted:#5f4a63;--line:#eadfd2}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.65}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.12;font-weight:600}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.eyebrow{letter-spacing:.18em;font-size:.78rem;font-weight:700;color:#7c5266;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:14px 28px;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-grad{background:linear-gradient(120deg,#d63a1f,#c2185b);color:#fff;box-shadow:0 12px 28px #c2185b40}
+.btn-ghost{border:1.5px solid #ffffff66;color:#fff}
+.btn-sage{background:var(--sage-d);color:#fff;box-shadow:0 12px 28px #55684f38}
+header{position:absolute;inset:0 0 auto;z-index:5}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.nav img{height:52px;width:auto}
+.nav a.back{color:#fff;text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.hero{background:radial-gradient(900px 520px at 85% -10%,#c96f4a55,transparent 60%),radial-gradient(700px 500px at -10% 110%,#7d927144,transparent 60%),linear-gradient(160deg,var(--plum) 55%,var(--plum2));color:#fff;padding:150px 0 90px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.hero .eyebrow{color:var(--peach)}
+.hero h1{font-size:clamp(2.6rem,5.6vw,4.4rem);margin:16px 0 20px}
+.hero h1 em{color:var(--peach)}
+.hero p.lead{font-size:1.18rem;color:#f3e9e2;max-width:34em}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.hero-note{margin-top:18px;font-size:.95rem;color:#e6d5e8}
+.hero-figure{position:relative}
+.hero-figure img{width:100%;height:520px;object-fit:cover;border-radius:260px 260px 28px 28px;display:block}
+.hero-card{position:absolute;left:-28px;bottom:34px;background:#fffdfa;color:var(--ink);border-radius:18px;padding:18px 22px;max-width:290px;box-shadow:0 24px 50px #1d122655}
+.hero-card strong{font-family:"Playfair Display",serif;font-size:1.15rem;display:block;margin-bottom:4px}
+.hero-card span{font-size:.93rem;color:var(--muted)}
+section{padding:clamp(64px,9vw,110px) 0}
+.sec-head{max-width:760px;margin:0 auto 48px;text-align:center}
+.sec-head h2{font-size:clamp(2rem,4vw,3.1rem);margin:14px 0}
+.sec-head p{color:var(--muted);font-size:1.08rem}
+.manifesto{background:#fffdfa}
+.manifesto .big{font-family:"Playfair Display",serif;font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.45;text-align:center;max-width:880px;margin:0 auto}
+.manifesto .big em{color:var(--terra)}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.pillar{background:#fffdfa;border:1px solid var(--line);border-radius:24px;padding:34px 30px;box-shadow:0 10px 28px #49315410}
+.pillar .num{font-family:"Playfair Display",serif;font-size:1rem;color:#9a5f36;letter-spacing:.14em}
+.pillar h3{font-size:1.55rem;margin:10px 0 10px}
+.pillar p{color:var(--muted)}
+.respira{background:linear-gradient(165deg,var(--plum),#2c1e33);color:#fff}
+.respira .sec-head p{color:#e6d5e8}
+.respira .eyebrow{color:var(--peach)}
+.event{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.event img{width:100%;height:420px;object-fit:cover;border-radius:28px;display:block}
+.event h3{font-size:2rem;margin-bottom:14px}
+.event p{color:#f0e4ee;margin-bottom:14px}
+.event ul{list-style:none;padding:0;margin:18px 0 26px}
+.event li{padding:8px 0;border-bottom:1px solid #ffffff22;color:#f3e9e2}
+.event li strong{color:var(--peach)}
+.breath-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.breath-card{background:#fffdfa;border:1px solid var(--line);border-radius:24px;padding:36px 32px}
+.breath-card h3{font-size:1.6rem;margin-bottom:12px}
+.breath-card p{color:var(--muted);margin-bottom:12px}
+.breath-card .tag{display:inline-block;background:#eef2e8;color:var(--sage-d);font-weight:700;font-size:.82rem;padding:5px 14px;border-radius:999px;margin-bottom:16px}
+.support{background:#fffdfa}
+.support-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:stretch}
+.support-card{border-radius:28px;padding:42px 38px;display:flex;flex-direction:column}
+.support-card.pf{background:linear-gradient(160deg,#fdf3ec,#fbe9e2);border:1px solid #f2d9c8}
+.support-card.pj{background:linear-gradient(160deg,var(--plum),var(--plum2));color:#fff}
+.support-card .who{letter-spacing:.16em;font-size:.78rem;font-weight:800;text-transform:uppercase}
+.support-card.pf .who{color:#9a5f36}
+.support-card.pj .who{color:var(--peach)}
+.support-card h3{font-size:1.9rem;margin:12px 0 14px}
+.support-card p{margin-bottom:14px}
+.support-card.pf p{color:var(--muted)}
+.support-card.pj p{color:#f0e4ee}
+.support-card ul{list-style:none;padding:0;margin:6px 0 28px}
+.support-card li{padding:7px 0 7px 28px;position:relative}
+.support-card li::before{content:"✓";position:absolute;left:0;font-weight:800}
+.support-card.pf li{color:var(--ink)}
+.support-card.pf li::before{color:var(--terra)}
+.support-card.pj li::before{color:var(--peach)}
+.support-card .btn{margin-top:auto;align-self:flex-start}
+.support-note{text-align:center;color:var(--muted);margin-top:30px;font-size:.98rem}
+.group{background:linear-gradient(120deg,var(--sage-d),#43553d);color:#fff;text-align:center}
+.group h2{font-size:clamp(1.9rem,3.6vw,2.7rem);margin:14px auto;max-width:720px}
+.group p{color:#e9f0e2;max-width:640px;margin:0 auto 30px}
+.group .eyebrow{color:#d8e6c8}
+.btn-white{background:#fff;color:var(--sage-d);box-shadow:0 12px 28px #00000030}
+.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:52px;align-items:center}
+.about-grid img{width:100%;height:480px;object-fit:cover;border-radius:240px 240px 28px 28px;display:block}
+.about-grid h2{font-size:clamp(2rem,3.8vw,2.9rem);margin:14px 0 18px}
+.about-grid p{color:var(--muted);margin-bottom:14px;font-size:1.06rem}
+.about-grid .sign{font-family:"Playfair Display",serif;font-size:1.3rem;color:var(--ink)}
+.final{background:radial-gradient(800px 460px at 50% -20%,#c96f4a4d,transparent 60%),linear-gradient(160deg,var(--plum),#2c1e33);color:#fff;text-align:center}
+.final h2{font-size:clamp(2.1rem,4.4vw,3.4rem);max-width:820px;margin:16px auto 18px}
+.final h2 em{color:var(--peach)}
+.final p{color:#e6d5e8;max-width:620px;margin:0 auto 34px}
+.final .eyebrow{color:var(--peach)}
+footer{background:#241830;color:#cbb8d4;padding:44px 0;font-size:.95rem}
+.foot{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+footer a{color:#fff;text-decoration:none;font-weight:600}
+@media(max-width:900px){
+.hero{padding:120px 0 70px}
+.hero-grid,.event,.breath-grid,.support-grid,.about-grid{grid-template-columns:1fr}
+.pillars{grid-template-columns:1fr}
+.hero-figure img{height:420px}
+.hero-card{left:16px;bottom:16px}
+.about-grid img{height:400px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a href="/" aria-label="Inspira Gente — página inicial"><img src="/assets/logo-inspira-gente-transparente.png" width="1916" height="821" alt="Inspira Gente"></a>
+<a class="back" href="/">← Conhecer o Inspira Gente</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap hero-grid">
+<div>
+<span class="eyebrow">Pira Offline · Movimento ResPIRA · Piracicaba</span>
+<h1>E se a cidade voltasse a <em>respirar junto?</em></h1>
+<p class="lead">O <strong>Pira Offline</strong> é um movimento de vida offline que reconecta pessoas através de práticas integrativas de saúde física, mental e social — ao ar livre, com presença, respiração consciente e comunidade. Porque bem-estar de verdade também se constrói no encontro.</p>
+<div class="hero-ctas">
+<a class="btn btn-grad" href="#apoiar">Quero apoiar este movimento ↗</a>
+<a class="btn btn-ghost" href="#respira">Conhecer o Movimento ResPIRA</a>
+</div>
+<p class="hero-note">Encontros gratuitos e abertos à comunidade · Acompanhe em <a href="https://www.instagram.com/soualmacuidada/" style="color:#ebc5ad;font-weight:700">@soualmacuidada</a></p>
+</div>
+<figure class="hero-figure">
+<img src="/assets/inspiragente-comunidade.avif" alt="Pessoas reunidas em comunidade, em clima de acolhimento e presença" fetchpriority="high">
+<figcaption class="hero-card"><strong>Saúde social também se cultiva.</strong><span>Relações, presença e lugares onde podemos pertencer.</span></figcaption>
+</figure>
+</div></section>
+
+<section class="manifesto"><div class="wrap">
+<p class="big">Vivemos conectados a tudo — e, muitas vezes, desconectados de nós mesmos e uns dos outros. O Pira Offline nasceu para lembrar o essencial: <em>desacelerar, respirar, olhar nos olhos</em> e restaurar o ser integral, corpo, mente e relações.</p>
+</div></section>
+
+<section><div class="wrap">
+<div class="sec-head">
+<span class="eyebrow">O que é o Pira Offline</span>
+<h2>Um movimento pelo bem-estar coletivo</h2>
+<p>Práticas integrativas simples e profundas, conduzidas com responsabilidade, para cuidar das três dimensões que sustentam uma vida saudável — e uma cidade mais humana.</p>
+</div>
+<div class="pillars">
+<article class="pillar"><span class="num">01 · CORPO</span><h3>Saúde física</h3><p>Movimento suave, respiração consciente e práticas somáticas que ajudam o corpo a sair do modo de alerta e reencontrar o seu ritmo natural.</p></article>
+<article class="pillar"><span class="num">02 · MENTE</span><h3>Saúde mental</h3><p>Meditação mindfulness e pausas de presença para acalmar a mente acelerada, reduzir a ansiedade do cotidiano e cultivar atenção plena.</p></article>
+<article class="pillar"><span class="num">03 · RELAÇÕES</span><h3>Saúde social</h3><p>Encontros reais, conversa olho no olho e sentimento de pertencimento. Ninguém se regula sozinho: a conexão humana também é cuidado.</p></article>
+</div>
+</div></section>
+
+<section class="respira" id="respira"><div class="wrap">
+<div class="sec-head">
+<span class="eyebrow">Movimento ResPIRA</span>
+<h2>Um encontro ao ar livre para respirar, pausar e pertencer</h2>
+<p>O coração do Pira Offline acontece na praça, no parque, sob o céu de Piracicaba: gente de verdade, reunida para cuidar da vida interior em comunidade.</p>
+</div>
+<div class="event">
+<img src="/assets/saude-social-comunidade-banner.png" width="1974" height="797" alt="Comunidade reunida ao ar livre em clima de presença e pertencimento" loading="lazy">
+<div>
+<h3>Já aconteceu — e vai continuar</h3>
+<p>A <strong>1ª edição do Movimento ResPIRA, a ResPIRA Rosa</strong>, reuniu a comunidade na Praça das Bandeiras, no Parque da Rua do Porto, em uma manhã de respiração consciente, meditação ao ar livre e conexão humana — divulgada no Instagram <strong>@soualmacuidada</strong>.</p>
+<p>A proposta é de continuidade: encontros periódicos, gratuitos e abertos, para que Piracicaba tenha um lugar e um ritmo para desacelerar junta.</p>
+<ul>
+<li><strong>Onde:</strong> Praça das Bandeiras · Parque da Rua do Porto, Piracicaba</li>
+<li><strong>Como:</strong> gratuito, ao ar livre e aberto a todas as pessoas</li>
+<li><strong>Práticas:</strong> respiração consciente, mindfulness e práticas somáticas</li>
+</ul>
+<a class="btn btn-grad" href="https://www.instagram.com/soualmacuidada/">Acompanhar as próximas edições ↗</a>
+</div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="sec-head">
+<span class="eyebrow">Por que respirar junto funciona</span>
+<h2>Respiração consciente não é religião. É vida.</h2>
+<p>Respirar é inerente a todo ser vivente. A respiração consciente apenas devolve atenção a esse gesto que já nos sustenta — sem dogma, sem imposição, acessível a qualquer pessoa, de qualquer crença.</p>
+</div>
+<div class="breath-grid">
+<article class="breath-card">
+<span class="tag">Autorregulação</span>
+<h3>Um caminho de volta ao equilíbrio</h3>
+<p>Quando respiramos de forma lenta e consciente, sinalizamos ao sistema nervoso central que estamos seguros. O corpo sai do estado de alerta constante e reencontra a autorregulação: coração mais calmo, mente mais clara, presença restaurada.</p>
+<p>É fisiologia, não misticismo — e pode ser aprendida por qualquer pessoa, em poucos minutos de prática guiada.</p>
+</article>
+<article class="breath-card">
+<span class="tag">Mindfulness + corpo</span>
+<h3>Presença que se sente no corpo</h3>
+<p>Unimos a meditação mindfulness — atenção plena ao momento presente, sem julgamento — às práticas somáticas, que escutam o corpo e liberam tensões guardadas.</p>
+<p>O resultado é uma reconexão humana profunda: consigo, com o outro e com a cidade. Restauração do ser integral, um respiro de cada vez.</p>
+</article>
+</div>
+</div></section>
+
+<section class="support" id="apoiar"><div class="wrap">
+<div class="sec-head">
+<span class="eyebrow">Como apoiar</span>
+<h2>Este movimento cresce com quem acredita nele</h2>
+<p>Existem duas vias para fazer o Pira Offline continuar — e cada uma delas também cuida de você, ou da sua empresa, no caminho.</p>
+</div>
+<div class="support-grid">
+<article class="support-card pf">
+<span class="who">Para pessoas físicas</span>
+<h3>Seja membro do Inspira Gente e colabore com a causa</h3>
+<p>Ao se tornar membro do <strong>Programa Inspira Gente</strong> — livroterapia, psicoeducação, mindfulness e comunidade — você cuida da sua própria vida interior e, ao mesmo tempo, se torna colaborador direto do Pira Offline e do Movimento ResPIRA.</p>
+<ul>
+<li>Leituras guiadas e práticas de atenção plena, no seu ritmo</li>
+<li>Encontro mensal ao vivo e comunidade que acolhe</li>
+<li>Sua assinatura sustenta os encontros gratuitos na praça</li>
+</ul>
+<a class="btn btn-grad" href="/#planos">Quero ser membro e apoiar ↗</a>
+</article>
+<article class="support-card pj">
+<span class="who">Para pessoas jurídicas · Empresas</span>
+<h3>Plano de Investimento Social Privado</h3>
+<p>Um plano pensado para empresas que querem cuidar de quem faz a empresa acontecer: acessos individuais ao Inspira Gente para os colaboradores e mentoria terapêutica mensal com a equipe, em saúde mental e social.</p>
+<ul>
+<li>Benefícios integrativos para a saúde mental e social da equipe</li>
+<li>Apoio à gestão de riscos psicossociais prevista na NR-1, em vigor desde maio de 2026</li>
+<li>Fortalecimento do pilar Social do ESG, com impacto real em Piracicaba</li>
+<li>Sua empresa como patrocinadora social do Movimento ResPIRA</li>
+</ul>
+<a class="btn btn-grad" href="https://wa.me/5519981370555?text=Ol%C3%A1%2C%20Andr%C3%A9%21%20Quero%20conhecer%20o%20Plano%20de%20Investimento%20Social%20Privado%20do%20Pira%20Offline%20para%20minha%20empresa.">Conversar sobre o plano para empresas ↗</a>
+</article>
+</div>
+<p class="support-note">Toda empresa é uma transformadora social. Vamos expandir isso — com cuidado de verdade pelas pessoas.</p>
+</div></section>
+
+<section class="group"><div class="wrap">
+<span class="eyebrow">Grupo gratuito</span>
+<h2>Receba insights terapêuticos recorrentes, sem custo</h2>
+<p>Entre para o grupo gratuito e receba reflexões e práticas breves de cuidado com a mente, o corpo e as relações — um respiro no meio da sua semana.</p>
+<a class="btn btn-white" href="https://wa.me/5519981370555?text=Ol%C3%A1%2C%20Andr%C3%A9%21%20Quero%20entrar%20no%20grupo%20gratuito%20de%20insights%20terap%C3%AAuticos%20do%20Pira%20Offline.">Quero entrar no grupo gratuito ↗</a>
+</div></section>
+
+<section><div class="wrap about-grid">
+<img src="/assets/inspiragente-andre.jpg" alt="André Schuindt, idealizador do Pira Offline e do Programa Inspira Gente" loading="lazy">
+<div>
+<span class="eyebrow">Quem conduz</span>
+<h2>Prazer, eu sou o André</h2>
+<p>Sou André Schuindt, pedagogo, psicopedagogo, terapeuta e facilitador de aprendizagem, em Piracicaba. Há anos dedico minha vida a cuidar de pessoas — na educação, na clínica e nas comunidades por onde passo.</p>
+<p>Criei o <strong>Inspira Gente</strong> e o <strong>Pira Offline</strong> porque acredito que ninguém floresce sozinho, e que uma cidade também adoece quando as pessoas param de se encontrar. Meu desejo é simples e profundo: ajudar cada pessoa a desacelerar, respirar e reencontrar sentido — e ver Piracicaba se tornar referência de bem-estar coletivo.</p>
+<p>Se esse chamado também toca você, seja bem-vindo. A praça é nossa, e o próximo respiro pode ser juntos.</p>
+<p class="sign">André Schuindt · Idealizador e mediador</p>
+</div>
+</div></section>
+
+<section class="final"><div class="wrap">
+<span class="eyebrow">Pira Offline · Movimento ResPIRA</span>
+<h2>Desconecte um pouco. <em>Reconecte-se de verdade.</em></h2>
+<p>Apoie como pessoa física, traga sua empresa como parceira, ou simplesmente apareça no próximo encontro. O movimento já começou — e tem lugar para você.</p>
+<div class="hero-ctas" style="justify-content:center">
+<a class="btn btn-grad" href="#apoiar">Quero fazer parte ↗</a>
+<a class="btn btn-ghost" href="https://www.instagram.com/soualmacuidada/">Seguir @soualmacuidada</a>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap foot">
+<span><strong style="color:#fff">Pira Offline</strong> · Um projeto do Programa Inspira Gente · Piracicaba/SP</span>
+<span><a href="/">Inspira Gente</a> &nbsp;·&nbsp; <a href="https://www.instagram.com/soualmacuidada/">Instagram</a> &nbsp;·&nbsp; <a href="https://wa.me/5519981370555">WhatsApp</a></span>
+</div></footer>
+</body>
+</html>
